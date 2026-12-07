@@ -1,10 +1,8 @@
-// הגדרות חיבור ל-Supabase.
-// כל עוד שני השדות ריקים, האפליקציה רצה במצב הדגמה:
-// כל שמירה מודפסת לקונסול של הדפדפן ונשמרת מקומית בלבד.
-// מלאו כאן את Project URL ואת ה-Publishable key (לעולם לא את ה-secret).
+// הגדרות חיבור ל-Supabase (פרויקט spiriteler).
+// רק המפתח הציבורי (Publishable). לעולם לא את ה-secret.
 window.SPIRITELER_CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://xxfumorfsmzvsbkfuuxk.supabase.co",
+  supabaseKey: "sb_publishable_FCc0zUTB3dQHpt8sqVs-gA_Mt1keYhT",
 
   // סרט הפתיחה (assets/intro.mp4). false: מסך טקסט על הרקע במקום הסרט.
   introFilm: false
