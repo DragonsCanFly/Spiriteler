@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5d6b4a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Spiriteler · מעבדת הסיפור</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- סרגל עליון: התקדמות ועזרה -->
+    <header class="top">
+      <button class="back-btn" id="backBtn" type="button" aria-label="חזרה">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="progress" aria-label="התקדמות"><ol class="growth" id="growth"></ol></div>
+      <button class="help-btn" id="helpBtn" type="button" aria-label="צריך/ה רגע">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-2.6-7-6-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 3.5c0 3.5-2.5 6.9-7 9.5z"/></svg>
+        <span>רגע</span>
+      </button>
+    </header>
+
+    <main class="screens">
+
+      <!-- כריכה: הפתיח המונפש ואז הכפתור -->
+      <section class="screen cover" data-step="cover">
+        <img class="cover-art" id="coverStill" src="assets/cover.jpg" alt="Spiriteler: The stories behind your wound. Two sided journal, to follow your internal processes." hidden>
+        <video class="cover-art" id="openingVideo" muted playsinline autoplay preload="auto" poster="assets/opening-poster.jpg" src="assets/opening.mp4" aria-label="פתיח: הכריכה של Spiriteler מתהווה"></video>
+        <button class="tap-start" id="tapStart" type="button" hidden>
+          <span class="tap-glow" aria-hidden="true"></span>
+          <span class="tap-label">להתחיל</span>
+        </button>
+        <button class="replay" id="replayOpening" type="button" aria-label="לצפות שוב בפתיח" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+        </button>
+        <div class="actions over reveal" id="coverActions">
+          <button class="btn character" id="coverEnter" type="button">להאיר את הסיפור</button>
+        </div>
+      </section>
+
+      <!-- הסכמה -->
+      <section class="screen" data-step="consent">
+        <div class="body">
+          <div class="hero video" id="consentHero">
+            <video id="consentVideo" muted playsinline autoplay preload="auto" poster="assets/consent-poster.jpg" src="assets/consent.mp4" aria-label="ילד מרים מבחנה זוהרת מהאזוב"></video>
+          </div>
+          <p class="eyebrow">מעבדת הסיפור</p>
+          <h1>רגע קטן מהילדות, בכמה צעדים</h1>
+          <p class="lead">ניסוי של כ-10 דקות בקורס עיצוב אלגוריתמי. תבחרו דמות, רגע קטן לזכור, ותכתבו עליו בעזרת ארבע שאלות.</p>
+          <ul class="facts">
+            <li><b>בגלוי</b> נשמרות הבחירות והדירוגים שלך.</li>
+            <li><b>ברקע</b> נמדדים זמנים, השתהויות, מחיקות והחלפות.</li>
+            <li><b>הטקסט שלך לא נשמר.</b> נשמר רק האורך שלו.</li>
+            <li>בלי שם ובלי אימייל. אפשר לעצור בכל רגע.</li>
+          </ul>
+          <label class="check"><input type="checkbox" id="consentCheck"> קראתי ואני מסכים/ה להשתתף ולאיסוף הנתונים שתואר</label>
+        </div>
+        <div class="actions"><button class="btn primary" id="consentNext" type="button" disabled>מסכים/ה, ממשיכים</button></div>
+      </section>
+
+      <!-- פרופיל -->
+      <section class="screen" data-step="profile">
+        <form id="profileForm" class="wrap" novalidate>
+          <div class="body">
+            <h1>ספרו קצת</h1>
+            <p class="lead">חמש שאלות קצרות לפני שמתחילים.</p>
+            <div class="form">
+              <label>מגדר
+                <select name="gender" required>
+                  <option value="">בחירה</option>
+                  <option value="female">אישה</option>
+                  <option value="male">גבר</option>
+                  <option value="other">אחר</option>
+                  <option value="na">מעדיף/ה לא לומר</option>
+                </select>
+              </label>
+              <label>שנת לידה
+                <select name="birth_year" id="birthYear" required><option value="">בחירה</option></select>
+              </label>
+              <label>כמה פעמים את/ה כותב/ת יומן או רשימות אישיות?
+                <select name="journaling" required>
+                  <option value="">בחירה</option>
+                  <option value="never">אף פעם</option>
+                  <option value="sometimes">לפעמים</option>
+                  <option value="often">לעיתים קרובות</option>
+                </select>
+              </label>
+              <fieldset class="scale" data-name="openness">
+                <legend>כמה קל לך לדבר על עצמך?</legend>
+                <div class="scale-row"></div>
+                <div class="scale-ends"><span>קשה מאוד</span><span>קל מאוד</span></div>
+              </fieldset>
+              <fieldset class="scale" data-name="visual_thinker">
+                <legend>כמה את/ה חושב/ת בתמונות?</legend>
+                <div class="scale-row"></div>
+                <div class="scale-ends"><span>בכלל לא</span><span>מאוד</span></div>
+              </fieldset>
+            </div>
+            <p class="error" id="profileError" hidden>נא לענות על כל השאלות.</p>
+          </div>
+          <div class="actions"><button type="submit" class="btn primary">ממשיכים</button></div>
+        </form>
+      </section>
+
+      <!-- פתיחת הסיפור: טקסט על הרקע, או סרט אם הוא מופעל ב-config.js -->
+      <section class="screen film" data-step="intro">
+        <div class="story-mode" id="storyMode">
+          <video class="story-bg loop-bg" muted loop playsinline autoplay preload="auto" disablepictureinpicture poster="assets/forest-poster.jpg" src="assets/forest.mp4" aria-hidden="true"></video>
+          <div class="story-lines">
+            <p>לכל אחד מאיתנו יש סיפור.</p>
+            <p>חלק מהסיפורים מתחילים כשאנחנו ילדים, ברגע קטן שנגע בנו ונשאר.</p>
+            <p>עם הזמן הוא נקבר, אבל מתחת לפני השטח הוא ממשיך לצמוח.</p>
+            <p class="last">בואו נגלה אותו, לאט, צעד אחר צעד.</p>
+          </div>
+        </div>
+        <div class="video-wrap" id="filmMode" hidden>
+          <video id="introVideo" playsinline preload="none" poster="assets/vial.jpg"></video>
+          <button class="play-overlay" id="playBtn" type="button" aria-label="הפעלה">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="video-fallback" id="videoFallback" hidden>
+            <p>לכל אחד מאיתנו יש סיפור.</p>
+            <p>חלק מהסיפורים מתחילים כשאנחנו ילדים, ברגע קטן שנגע בנו ונשאר.</p>
+            <p>עם הזמן הוא נקבר, אבל מתחת לפני השטח הוא ממשיך לצמוח.</p>
+          </div>
+        </div>
+        <div class="actions over">
+          <button class="btn primary" id="introNext" type="button">בואו נכיר את הילד שלכם</button>
+          <button class="btn text light" id="introSkip" type="button" hidden>דילוג על הסרט</button>
+        </div>
+      </section>
+
+      <!-- בניית דמות -->
+      <section class="screen" data-step="character">
+        <div class="body">
+          <div class="stage" id="stage"></div>
+          <h1>הילד/ה שלך בחורשה</h1>
+          <div class="tabs" id="partTabs" role="tablist"></div>
+          <div class="options" id="partOptions"></div>
+          <h2 class="ask">מה הילד/ה הכי צריך/ה?</h2>
+          <div class="chips" id="needChips"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="charNext" type="button" disabled>שותלים זרע</button></div>
+      </section>
+
+      <!-- שתילת הזרע -->
+      <section class="screen" data-step="seed">
+        <div class="hero soft pinned"><img class="seed-art" id="seedHero" src="assets/seed-moment.png" alt=""></div>
+        <div class="body">
+          <h1>שתילת הזרע</h1>
+          <p class="lead">על איזה סיפור נכתוב היום? רגע קטן, או חלום שנשאר איתך.</p>
+          <div class="choice-list" id="topicList"></div>
+        </div>
+        <div class="actions split">
+          <div class="depth" role="group" aria-labelledby="depthLabel">
+            <p class="depth-label" id="depthLabel">כמה עמוק להיכנס?</p>
+            <div class="chips seg" id="intensityChips"></div>
+          </div>
+          <button class="btn primary" id="seedNext" type="button" disabled>המשך</button>
+        </div>
+      </section>
+
+      <!-- דימויים -->
+      <section class="screen" data-step="imagery">
+        <div class="body">
+          <h1>אילו דימויים עולים לך?</h1>
+          <p class="lead">כשאת/ה חושב/ת על הרגע שבחרת, בחר/י עד שלוש.</p>
+          <div class="imagery-grid" id="imageryGrid"></div>
+          <label class="one-word">מילה אחת שעולה לך
+            <input type="text" id="freeWord" maxlength="24" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+        <div class="actions"><button class="btn primary" id="imageryNext" type="button" disabled>מתחילים לכתוב</button></div>
+      </section>
+
+      <!-- כתיבה מודרכת -->
+      <section class="screen" data-step="write">
+        <div class="body">
+          <div class="asker">
+            <img id="qAvatar" src="assets/character/figure-1.png" alt="">
+            <div class="bubble">
+              <p class="q-count" id="qCount"></p>
+              <h1 id="qText"></h1>
+              <p class="hint" id="qHint"></p>
+            </div>
+          </div>
+          <div class="chips q-chips" id="qChips"></div>
+          <div id="answerWrap">
+            <p class="answer-label" id="answerLabel"></p>
+            <textarea id="answer" rows="7" placeholder="אפשר משפט אחד, או כמה מילים."></textarea>
+          </div>
+          <p class="private-note" id="privateNote">הטקסט לא נשמר. נשמר רק האורך שלו.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="qNext" type="button">המשך</button>
+          <button class="btn text" id="qSkip" type="button">דילוג על השאלה</button>
+        </div>
+      </section>
+
+      <!-- סגירה -->
+      <section class="screen" data-step="closing">
+        <form id="closingForm" class="wrap" novalidate>
+          <div class="body">
+            <div class="hero soft small"><img id="closingHero" src="assets/character/companion-2.png" alt=""></div>
+            <h1>רגע של סגירה</h1>
+            <div class="form">
+              <fieldset class="scale" data-name="ease">
+                <legend>כמה קל היה לכתוב?</legend>
+                <div class="scale-row"></div>
+                <div class="scale-ends"><span>קשה מאוד</span><span>קל מאוד</span></div>
+              </fieldset>
+              <fieldset class="scale" data-name="shared">
+                <legend>כמה מעצמך שיתפת?</legend>
+                <div class="scale-row"></div>
+                <div class="scale-ends"><span>מעט מאוד</span><span>הרבה</span></div>
+              </fieldset>
+              <fieldset>
+                <legend>איך את/ה מרגיש/ה עכשיו?</legend>
+                <div class="chips" id="feelingChips"></div>
+              </fieldset>
+            </div>
+            <p class="error" id="closingError" hidden>נא לענות על שלוש השאלות.</p>
+          </div>
+          <div class="actions"><button type="submit" class="btn primary">סיום</button></div>
+        </form>
+      </section>
+
+      <!-- מסך מעבר בין פרקים -->
+      <section class="screen transition" data-step="transition" id="transition">
+        <video class="t-bg loop-bg" muted loop playsinline autoplay preload="auto" disablepictureinpicture poster="assets/forest-poster.jpg" src="assets/forest.mp4" aria-hidden="true"></video>
+        <div class="t-text">
+          <p class="t-kicker" id="tKicker"></p>
+          <h1 id="tTitle"></h1>
+          <p id="tSub"></p>
+        </div>
+        <img class="t-companion" id="tCompanion" src="assets/character/companion-1.png" alt="">
+        <img class="t-figure" id="tFigure" src="assets/character/figure-1.png" alt="">
+        <div class="actions over"><button class="btn primary" id="tNext" type="button">ממשיכים</button></div>
+      </section>
+
+      <!-- משמעויות (ריפריימינג) -->
+      <section class="screen" data-step="meaning">
+        <div class="body">
+          <h1>מה הדימויים אומרים לך?</h1>
+          <p class="lead">לכל תמונה שבחרת, בחר/י את המשמעות שמרגישה הכי קרובה. אין תשובה נכונה.</p>
+          <div class="meaning-list" id="meaningList"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="meaningNext" type="button">המשך</button></div>
+      </section>
+
+      <!-- הסיפור ממשיך, ואיך הוא בנה אותך -->
+      <section class="screen" data-step="reflect">
+        <div class="body">
+          <h1>הסיפור ממשיך</h1>
+          <h2 class="ask first">אם הסיפור היה ממשיך, מה הילד/ה היה/ה עושה עכשיו?</h2>
+          <div class="chips" id="continueChips"></div>
+          <h2 class="ask">איך הסיפור הזה בנה אותך היום?</h2>
+          <p class="hint">עד שתיים.</p>
+          <div class="chips" id="builtChips"></div>
+          <label class="one-word">רוצה להוסיף משהו משלך? (לא חובה, לא נשמר)
+            <input type="text" id="builtNote" maxlength="80" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+        <div class="actions"><button class="btn primary" id="reflectNext" type="button">שותלים את הסיפור</button></div>
+      </section>
+
+      <!-- סוף -->
+      <section class="screen end" data-step="end">
+        <div class="body">
+          <!-- הקלף על כל המסך. נגיעה הופכת אותו: מאחור מסר לעתיד -->
+          <div class="flip" id="flip" role="button" tabindex="0" aria-label="להפוך את הקלף">
+            <div class="flip-inner">
+              <div class="face front">
+                <img class="story-card" id="storyCard" alt="הקלף שלך: הדמות, הזרע, הדימויים והמשמעות שנתת להם">
+                <span class="shine" aria-hidden="true"></span>
+                <span class="curl" aria-hidden="true"></span>
+              </div>
+              <div class="face back" aria-live="polite">
+                <div class="back-top"><video id="futureVideo" muted playsinline preload="auto" poster="assets/future-poster.jpg" src="assets/future.mp4" aria-hidden="true"></video></div>
+                <div class="back-msg">
+                  <p class="back-kicker">מסר לעתיד</p>
+                  <h2 id="futureTitle"></h2>
+                  <div id="futureText"></div>
+                  <p class="back-sign" id="futureSign"></p>
+                </div>
+                <span class="curl" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <p class="small center" id="cardHint">נגיעה בקלף הופכת אותו. מאחור מחכה לך מסר לעתיד.</p>
+
+          <section class="mirror-all" aria-labelledby="mirrorTitle">
+            <p class="eyebrow">שיקוף</p>
+            <h2 id="mirrorTitle">את/ה ביחס לכולם</h2>
+            <p class="small" id="mirrorNote">טוענים את הנתונים של כולם…</p>
+            <div id="mirrorAll"></div>
+          </section>
+          <h2 class="roots-title">השורשים שלך</h2>
+          <p class="small">כל שורש הוא שאלה. האורך הוא הזמן שהקדשת לה, והפיתולים הם המחיקות.</p>
+          <div class="my-roots" id="myRoots"></div>
+          <p class="lead center">תודה על ההשתתפות.</p>
+          <p class="center"><a class="btn text" href="dashboard.html">התוצאות של כולם</a></p>
+        </div>
+        <div class="actions split end-actions">
+          <button class="btn ghost" id="flipBtn" type="button">להפוך את הקלף</button>
+          <button class="btn primary" id="saveCard" type="button">שמירת הקלף</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="breath" id="breath" hidden role="dialog" aria-modal="true" aria-label="תרגיל נשימה">
+      <video class="breath-bg loop-bg" id="breathVideo" muted loop playsinline autoplay preload="auto" disablepictureinpicture preload="none" poster="assets/breath-poster.jpg" src="assets/breath.mp4" aria-hidden="true"></video>
+      <div class="breath-inner">
+        <p class="breath-text" id="breathText">נושמים פנימה</p>
+        <p class="small">אפשר לחזור כשמרגישים מוכנים. אם קשה עכשיו, ער"ן זמינים בטלפון 1201.</p>
+        <button class="btn primary" id="breathClose" type="button">חוזרים</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="roots.js"></script>
+  <script src="card.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

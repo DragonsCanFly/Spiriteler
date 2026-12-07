@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spiriteler · מה הנתונים מספרים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="dash">
+    <header class="dash-head">
+      <div>
+        <div class="brand">Spiriteler</div>
+        <h1>מה אמרו, ומה עשו</h1>
+        <p class="lead">מעבדת הסיפור: הצלבה בין הנתונים הגלויים (בחירות ודירוגים) לבין הסמויים (זמנים, מחיקות, השתהויות). הטקסט עצמו לא נאסף.</p>
+      </div>
+      <div class="head-tools">
+        <span class="source" id="source"></span>
+        <label class="dl">הורדת נתונים
+          <select id="dlTable"></select>
+        </label>
+        <button class="btn ghost" id="dlBtn" type="button">הורדה כ-CSV</button>
+      </div>
+    </header>
+
+    <section class="tiles" id="tiles"></section>
+
+    <section class="panel">
+      <h2>תובנות ראשונות</h2>
+      <ul class="insights" id="insights"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>השורשים של כל משתתף/ת</h2>
+      <p class="sub">כל שורש הוא שאלה, מימין לשמאל: איפה, הגוף, מה הילד רצה, מה אני יודע/ת היום.</p>
+      <ul class="legend">
+        <li><b>אורך</b> הזמן שהוקדש לשאלה</li>
+        <li><b>פיתולים</b> כמה נמחק</li>
+        <li><b>עובי</b> כמה נכתב בסוף</li>
+        <li><b>קטע מנוקד</b> השתהות לפני ההקשה הראשונה</li>
+        <li><b>מקווקו</b> דילוג</li>
+        <li><b>עלים</b> כמה שיתפו (לדבריהם)</li>
+      </ul>
+      <div class="roots-grid" id="rootsGrid"></div>
+    </section>
+
+    <section class="panel two">
+      <div>
+        <h2>קל לי לדבר על עצמי, וכמה נכתב בפועל</h2>
+        <p class="sub">ציר אופקי: הצהרה בפתיחה (1–5). ציר אנכי: כמה תווים נכתבו בסך הכול.</p>
+        <div id="scatterOpen"></div>
+      </div>
+      <div>
+        <h2>היה קל לכתוב, וכמה נמחק</h2>
+        <p class="sub">ציר אופקי: דירוג בסוף (1–5). ציר אנכי: איזה חלק מהמוקלד נמחק.</p>
+        <div id="scatterEase"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>כמה זמן לקחה כל שאלה</h2>
+      <p class="sub">חציון בשניות. <span class="key k1"></span> זמן כולל על השאלה · <span class="key k2"></span> עד הבחירה או ההקשה הראשונה</p>
+      <div id="questionBars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>דימויים: מה נבחר, ומה משך את העין</h2>
+      <p class="sub"><span class="key k1"></span> כמה בחרו בתמונה · <span class="key k2"></span> כמה שניות התעכבו עליה בסך הכול (השתהות נמדדת רק במחשב)</p>
+      <div id="imageryBars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>מה בחרו בשאלות</h2>
+      <p class="sub">מספר משתתפים לכל בחירה. בשאלת הגוף אפשר היה לבחור עד שלוש.</p>
+      <div class="three">
+        <div><h3>איפה זה קרה</h3><div id="q1Bars"></div></div>
+        <div><h3>מה הרגישו בגוף</h3><div id="q2Bars"></div></div>
+        <div><h3>מה הילד/ה רצה</h3><div id="q3Bars"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ריפריימינג: איזו משמעות נתנו לדימויים</h2>
+      <p class="sub">כל שורה היא דימוי ומשמעות שמשתתף בחר לו. המשמעות באה מהמשתתף, לא מהאפליקציה.</p>
+      <div id="meaningBars"></div>
+    </section>
+
+    <section class="panel two">
+      <div>
+        <h2>אם הסיפור היה ממשיך</h2>
+        <p class="sub">מה הילד/ה היה עושה עכשיו.</p>
+        <div id="continueBars"></div>
+      </div>
+      <div>
+        <h2>איך הסיפור בנה אותי היום</h2>
+        <p class="sub">עד שתי בחירות לכל משתתף.</p>
+        <div id="builtBars"></div>
+      </div>
+    </section>
+
+    <section class="panel two">
+      <div>
+        <h2>עוצמה שנבחרה, וכמה נכתב</h2>
+        <p class="sub">חציון תווים בסך הכול, לפי הבחירה בשתילת הזרע.</p>
+        <div id="intensityBars"></div>
+      </div>
+      <div>
+        <h2>מה הילד/ה הכי צריך/ה</h2>
+        <p class="sub">מספר משתתפים לפי בחירה.</p>
+        <div id="needBars"></div>
+      </div>
+    </section>
+
+    <section class="panel two">
+      <div>
+        <h2>בניית הדמות: כמה החליפו</h2>
+        <p class="sub">ממוצע החלפות לכל חלק.</p>
+        <div id="changeBars"></div>
+      </div>
+      <div>
+        <h2>מתי עצרו לנשום</h2>
+        <p class="sub">פתיחות של כפתור "צריך/ה רגע", לפי מסך.</p>
+        <div id="pauseBars"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>כמה זמן נשארו במסכי המעבר</h2>
+      <p class="sub">חציון בשניות, לפני כל פרק. השתהות ארוכה לפני הכתיבה יכולה לרמוז על היסוס.</p>
+      <div id="transitionBars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>מי השתתף</h2>
+      <div class="who" id="who"></div>
+    </section>
+
+    <p class="foot">כל מספר מחושב מהנתונים שנטענו לעמוד. <a href="index.html">חזרה לאפליקציה</a></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="roots.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
